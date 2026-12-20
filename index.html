@@ -451,24 +451,24 @@
   .kbadge.done{ color:#05131a; background:#3ddc84; border-color:#3ddc84; font-weight:700; }
 
   /* ===== Card detail modal ===== */
-  #cardModal{
+  #cardModal, #taskModal{
     position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center;
     background:rgba(5,8,13,.72); padding:20px;
   }
-  #cmBox{
+  #cmBox, #tmBox{
     width:100%; max-width:560px; max-height:92vh; overflow-y:auto;
     background:var(--surface); border:2px solid var(--line); border-top:3px solid var(--cm-color, var(--accent));
     padding:20px 22px 18px;
   }
-  #cmTop{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-  #cmCrumb{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
-  #cmClose{ background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; }
-  #cmClose:hover{ color:#ff5c7a; }
-  #cmTitle{
+  #cmTop, #tmTop{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  #cmCrumb, #tmCrumb{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+  #cmClose, #tmClose{ background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; }
+  #cmClose:hover, #tmClose:hover{ color:#ff5c7a; }
+  #cmTitle, #tmTitle{
     width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text);
     font-family:inherit; font-size:18px; font-weight:600; padding:10px 12px; outline:none;
   }
-  #cmTitle:focus, #cmDesc:focus{ border-color:var(--accent); }
+  #cmTitle:focus, #cmDesc:focus, #tmTitle:focus, .tm-area:focus{ border-color:var(--accent); }
   .cm-label{
     font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted);
     letter-spacing:.6px; margin:16px 0 6px;
@@ -490,7 +490,7 @@
   .cm-status b{ font-family:'JetBrains Mono',monospace; }
   .cm-status .ok{ color:#3ddc84; } .cm-status .wip{ color:var(--c2); }
   .cm-hint{ font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.45; }
-  #cmFoot{ display:flex; justify-content:space-between; margin-top:18px; }
+  #cmFoot, #tmFoot{ display:flex; justify-content:space-between; margin-top:18px; }
   .btn.ok{ background:#3ddc84; color:#05201c; border-color:#3ddc84; font-weight:600; }
   .btn.ok:hover{ color:#05201c; filter:brightness(1.1); }
 
@@ -560,6 +560,66 @@
   .hactions .hsw.active{ border-color:var(--text); }
   .hactions .btn{ margin-left:auto; padding:5px 10px; font-size:11px; }
   @media (max-width:560px){ .hday span{ display:none; } .hcheck{ width:100%; } }
+
+  /* ===== Task detail / toolbar / groups ===== */
+  .titem{ cursor:pointer; }
+  .titem .ttext{ cursor:pointer; }
+  .tpreview{ font-size:12px; color:var(--muted); margin-top:5px; line-height:1.4; word-break:break-word;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .tbadge{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); }
+  .tbadge.full{ color:#3ddc84; }
+  .tbadge.donedate{ color:#3ddc84; }
+  #todoStats{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tstat{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
+    border:1px solid var(--line); background:var(--surface); padding:5px 10px;
+  }
+  .tstat b{ color:var(--text); margin-left:4px; }
+  .tstat.warn b{ color:#ff5c7a; }
+  .tstat.today b{ color:var(--c2); }
+  #todoToolbar{ display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  #todoToolbar select{
+    background:var(--surface); border:1px solid var(--line); border-radius:0px; color:var(--text);
+    font-family:inherit; font-size:12px; padding:6px 8px; outline:none;
+  }
+  #todoToolbar .tlabel{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); letter-spacing:.5px; }
+  .tgroup-head{
+    display:flex; align-items:center; gap:10px; padding:10px 4px 6px; margin-top:8px;
+    border-bottom:1px solid var(--line); cursor:pointer; user-select:none; list-style:none;
+  }
+  .tgroup-head:first-child{ margin-top:0; }
+  .tgroup-head .gcaret{ color:var(--muted); font-size:10px; width:10px; }
+  .tgroup-head .gdate{ font-weight:600; font-size:14px; }
+  .tgroup-head .gtag{ font-family:'JetBrains Mono',monospace; font-size:10px; padding:1px 7px; border:1px solid var(--accent); color:var(--accent); }
+  .tgroup-head .gtag.late{ border-color:#ff5c7a; color:#ff5c7a; }
+  .tgroup-head .gcount{ margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+  .tgroup-head:hover .gdate{ color:var(--accent); }
+
+  .tm-area{
+    width:100%; resize:vertical; background:var(--surface-2); border:1px solid var(--line);
+    color:var(--text); font-family:inherit; font-size:13.5px; line-height:1.5; padding:10px 12px; outline:none;
+  }
+  #tmContent{ min-height:110px; }
+  #tmNote{ min-height:90px; }
+  #tmMeta{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  #tmMeta select, #tmMeta input[type=date]{
+    background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    font-family:inherit; font-size:12.5px; padding:8px; outline:none;
+  }
+  #tmSubs{ display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+  .tsub{ display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); padding:6px 8px; }
+  .tsub .tcheck{ width:16px; height:16px; font-size:10px; }
+  .tsub input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--text); font-family:inherit; font-size:13px;
+  }
+  .tsub.done input{ text-decoration:line-through; color:var(--muted); }
+  .tsub button{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:14px; }
+  .tsub button:hover{ color:#ff5c7a; }
+  #tmSubInput{
+    width:100%; background:var(--surface); border:1px dashed var(--line); color:var(--text);
+    font-family:inherit; font-size:13px; padding:8px 10px; outline:none;
+  }
+  #tmSubInput:focus{ border-color:var(--accent); }
 
   /* Daily Check-in */
   #checkinView{
@@ -793,6 +853,49 @@
     display:none; text-align:center; color:var(--muted); font-size:13px; padding:40px 10px;
     border:1px dashed var(--line); border-radius:0px; margin-top:8px;
   }
+
+  /* ===== Visual refresh ===== */
+  :root{ --bg:#0b1020; --surface:#121a2e; --surface-2:#18223a; --surface-3:#202c48; --line:#273555; --muted:#8190ab;
+    --accent:#5eead4; --accent-dim:#5eead433; --c0:#5eead4; --c1:#8aa4ff; --c2:#ffb072; --c3:#ff7eb6; --radius:12px; --shadow:0 10px 30px rgba(0,0,0,.4); }
+  body{ background:radial-gradient(900px 500px at 10% -10%,#1d2f6a55,transparent 60%),radial-gradient(700px 480px at 96% 0,#0f766e30,transparent 55%),
+    radial-gradient(circle at 1px 1px,#ffffff0c 1px,transparent 1px) 0 0/28px 28px,var(--bg); }
+  .btn,button,input,select,textarea,.kcard,.kcol,.titem,.hitem,.tstat,.tsub,#cmBox,#tmBox,#cmLink,.tgroup-head{ border-radius:10px; }
+  #topbar{ background:rgba(11,16,32,.78); backdrop-filter:blur(14px) saturate(1.3); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  #logo{ background:linear-gradient(90deg,var(--accent),var(--c1)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #tabs button{ border-radius:999px; padding:7px 16px; transition:all .15s; }
+  #tabs button.active{ background:linear-gradient(135deg,var(--accent),#38bdf8); color:#04222a; box-shadow:0 4px 16px #5eead440; }
+  .titem,.hitem,.kcard,.tstat{ box-shadow:0 2px 12px rgba(0,0,0,.2); transition:border-color .15s, background .15s; }
+  .titem:hover,.hitem:hover,.kcard:hover{ border-color:var(--accent); }
+  #cmBox,#tmBox{ box-shadow:var(--shadow); border-width:1px; border-top-width:3px; border-radius:16px; }
+  #cardModal,#taskModal{ backdrop-filter:blur(5px); }
+  #tmCrumb,#cmCrumb{ letter-spacing:.3px; }
+  @media(max-width:720px){ #topbar{ overflow-x:auto; } #tabs{ flex-wrap:nowrap; } #todoView,#todayView{ padding:20px 12px; } #cmBox,#tmBox{ padding:16px; } .hday span{ display:none; } }
+
+  /* ===== TODAY ===== */
+  #todayView{ position:absolute; top:56px; left:0; right:0; bottom:0; display:none; overflow-y:auto; padding:32px 22px; }
+  #todayWrap{ max-width:1000px; margin:0 auto; }
+  #todayHead h1{ font-size:32px; margin:0; font-weight:700; letter-spacing:-.6px; }
+  #todayHead p{ color:var(--muted); margin:6px 0 20px; font-size:14px; }
+  #todayNudge{ display:none; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; padding:12px 16px;
+    border:1px solid var(--c2); border-radius:12px; background:#ffb07214; font-size:13px; }
+  #todayTiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:16px; }
+  .dy-tile{ background:linear-gradient(160deg,var(--surface-2),var(--surface)); border:1px solid var(--line); border-radius:16px; padding:16px 18px; cursor:pointer; transition:border-color .15s; }
+  .dy-tile:hover{ border-color:var(--tc); }
+  .dy-v{ font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:700; color:var(--tc); }
+  .dy-l{ font-size:11px; color:var(--muted); letter-spacing:.6px; margin-top:4px; }
+  .dy-bar{ height:4px; background:var(--line); border-radius:4px; margin-top:12px; overflow:hidden; }
+  .dy-bar i{ display:block; height:100%; background:var(--tc); border-radius:4px; }
+  #todayCols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .dy-panel{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .dy-panel h3{ margin:0 0 10px; font-size:11px; letter-spacing:.9px; color:var(--muted); font-family:'JetBrains Mono',monospace; font-weight:500; }
+  .dy-row{ display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; }
+  .dy-row:hover{ background:var(--surface-2); }
+  .dy-x{ flex:1; min-width:0; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dy-s{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+  .dy-s.late{ color:#ff6b86; }
+  .dy-dot{ width:18px; height:18px; border:2px solid var(--line); border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .dy-dot.on{ background:var(--accent); border-color:var(--accent); color:#04222a; }
+  .dy-none{ color:var(--muted); font-size:13px; padding:8px; }
 </style>
 </head>
 <body>
@@ -800,7 +903,8 @@
 <div id="topbar">
   <div id="logo">NODEMAP</div>
   <div id="tabs">
-    <button class="active" data-tab="mindmap">MAP</button>
+    <button class="active" data-tab="today">TODAY</button>
+    <button data-tab="mindmap">MAP</button>
     <button data-tab="kanban">TRELLO</button>
     <button data-tab="todo">TODO</button>
     <button data-tab="checkin">CHECK</button>
@@ -835,6 +939,13 @@
   <div id="kanbanTabsBar"></div>
 </div>
 
+<div id="todayView"><div id="todayWrap">
+  <div id="todayHead"></div>
+  <div id="todayNudge"></div>
+  <div id="todayTiles"></div>
+  <div id="todayCols"></div>
+</div></div>
+
 <div id="todoView">
   <div id="todoPanel">
     <div id="todoSubTabs">
@@ -868,6 +979,27 @@
       <button class="tf" data-filter="done">Completed</button>
       <div id="spacer2"></div>
       <button class="btn" id="todoClearDone">CLEAR COMPLETED</button>
+    </div>
+
+    <div id="todoStats"></div>
+
+    <div id="todoToolbar">
+      <button class="tf active" data-view="list">LIST</button>
+      <button class="tf" data-view="day">BY DAY</button>
+      <span class="tlabel" id="todoSortLbl">SORT</span>
+      <select id="todoSort">
+        <option value="due">DUE</option>
+        <option value="created">CREATED</option>
+        <option value="done">DONE</option>
+        <option value="priority">PRIORITY</option>
+      </select>
+      <span class="tlabel" id="todoGroupLbl" style="display:none">GROUP</span>
+      <select id="todoGroup" style="display:none">
+        <option value="due">DUE</option>
+        <option value="done">DONE</option>
+        <option value="created">CREATED</option>
+      </select>
+      <button class="tf" id="todoDir" title="Asc / Desc">▲</button>
     </div>
 
     <ul id="todoList"></ul>
@@ -964,7 +1096,7 @@
         <div class="ftotal-val" id="financeAllBalance">0</div>
       </div>
       <div class="fsave-card">
-        <div class="fsum-cap">TIET KIEM</div>
+        <div class="fsum-cap">TIẾT KIỆM</div>
         <div class="fsave-val" id="financeSavings">0 đ</div>
         <div class="fsave-row">
           <input type="number" id="financeSavingsAmount" min="0" step="1000">
@@ -977,24 +1109,24 @@
     <div id="financeAddBox">
       <div id="financeAddRow1">
         <div class="ftype-toggle">
-          <button type="button" class="active" data-ftype="expense" id="financeTypeExpenseBtn">CHI TIEU</button>
-          <button type="button" data-ftype="income" id="financeTypeIncomeBtn">THU NHAP</button>
+          <button type="button" class="active" data-ftype="expense" id="financeTypeExpenseBtn">CHI TIÊU</button>
+          <button type="button" data-ftype="income" id="financeTypeIncomeBtn">THU NHẬP</button>
         </div>
         <input type="number" id="financeAmount" placeholder="" min="0" step="1000">
         <input type="date" id="financeDate" title="NGAY">
       </div>
       <div id="financeAddRow2">
         <input type="text" id="financeNote" placeholder="">
-        <button class="btn primary" id="financeAddBtn">THEM</button>
+        <button class="btn primary" id="financeAddBtn">THÊM</button>
       </div>
     </div>
 
     <div id="financeFilters">
       <select id="financeTypeFilter">
         <option value="all">TAT CA</option>
-        <option value="income">THU NHAP</option>
-        <option value="expense">CHI TIEU</option>
-        <option value="saving">TIET KIEM</option>
+        <option value="income">THU NHẬP</option>
+        <option value="expense">CHI TIÊU</option>
+        <option value="saving">TIẾT KIỆM</option>
       </select>
       <div id="financeSpacer"></div>
     </div>
@@ -1040,6 +1172,37 @@
   <div id="zoomlabel">100%</div>
   <button id="zoomOut">-</button>
   <button id="zoomReset" title="Reset View">Reset</button>
+</div>
+
+<div id="taskModal">
+  <div id="tmBox">
+    <div id="tmTop">
+      <span id="tmCrumb"></span>
+      <button id="tmClose" title="Esc">×</button>
+    </div>
+    <input type="text" id="tmTitle" placeholder="">
+    <div id="tmMeta">
+      <select id="tmPr">
+        <option value="1">HIGH</option>
+        <option value="2">MEDIUM</option>
+        <option value="3">LOW</option>
+      </select>
+      <input type="date" id="tmDue" title="Due">
+      <button class="btn" id="tmToggle"></button>
+      <span id="tmTrelloWrap"></span>
+    </div>
+    <div class="cm-label">CONTENT</div>
+    <textarea class="tm-area" id="tmContent" placeholder=""></textarea>
+    <div class="cm-label">NOTE</div>
+    <textarea class="tm-area" id="tmNote" placeholder=""></textarea>
+    <div class="cm-label" id="tmSubLbl">CHECKLIST</div>
+    <div id="tmSubs"></div>
+    <input type="text" id="tmSubInput" placeholder="+">
+    <div id="tmFoot">
+      <button class="btn danger" id="tmDelete">DELETE</button>
+      <button class="btn primary" id="tmDone">CLOSE</button>
+    </div>
+  </div>
 </div>
 
 <div id="cardModal">
@@ -1355,10 +1518,14 @@
     document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
     viewport.style.display='none'; zoomctl.style.display='none';
     kanbanView.style.display='none'; todoView.style.display='none'; checkinView.style.display='none';
-    financeView.style.display='none';
+    financeView.style.display='none'; document.getElementById('todayView').style.display='none';
     toolbar.style.display='none';
 
-    if(activeTab==='mindmap'){
+    if(activeTab==='today'){
+      viewport.style.display='none'; zoomctl.style.display='none'; mapTabsBar.style.display='none';
+      document.getElementById('todayView').style.display='block';
+      renderToday();
+    } else if(activeTab==='mindmap'){
       viewport.style.display='block'; zoomctl.style.display='flex'; mapTabsBar.style.display='flex';
       applyView();
       render();
@@ -2582,6 +2749,11 @@
           priority: box.querySelector('#cmPr').value,
           due: box.querySelector('#cmDue').value,
           done: false,
+          doneAt: '',
+          createdAt: todayKey(),
+          content: card.desc || '',
+          note: '',
+          subs: [],
           cardId: card.id,
           projectId: proj.id
         };
@@ -2600,7 +2772,7 @@
           <button class="btn" id="cmGoTodo">XEM Ở TODO</button>
           <button class="btn danger" id="cmUnlink">GỠ KHỎI TODO</button>
         </div>`;
-      box.querySelector('#cmToggle').addEventListener('click', () => { task.done = !task.done; save(); renderCardModal(); });
+      box.querySelector('#cmToggle').addEventListener('click', () => { setTaskDone(task, !task.done); save(); renderCardModal(); });
       box.querySelector('#cmGoTodo').addEventListener('click', () => { closeCardModal(); todoSub = 'tasks'; switchTab('todo'); });
       box.querySelector('#cmUnlink').addEventListener('click', () => {
         if(!confirm('Gỡ việc này khỏi TODO? (Việc ở TODO sẽ bị xoá, thẻ Trello vẫn giữ nguyên)')) return;
@@ -2652,6 +2824,78 @@
   document.querySelectorAll('#todoSubTabs button').forEach(b => {
     b.addEventListener('click', () => setTodoSub(b.dataset.sub));
   });
+
+  // ================= TODAY DASHBOARD =================
+  function renderToday(){
+    const tk = todayKey(), now = new Date();
+    const tasks = state.todo.tasks, habits = state.todo.habits;
+    const dueToday = tasks.filter(t => t.due === tk);
+    const late = tasks.filter(t => !t.done && t.due && t.due < tk).sort((a,b) => a.due.localeCompare(b.due));
+    const open = late.concat(dueToday.filter(t => !t.done));
+    const tDone = dueToday.filter(t => t.done).length;
+    const hDone = habits.filter(h => h.logs[tk]).length;
+    const spent = state.finance.transactions.filter(t => t.type==='expense' && t.date===tk).reduce((x,t) => x + Number(t.amount||0), 0);
+    const st = computeStreaks(), checked = !!state.checkin.entries[tk];
+    const hr = now.getHours();
+    const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+
+    document.getElementById('todayHead').innerHTML =
+      `<h1>${hr<11?'Chào buổi sáng':hr<18?'Chào buổi chiều':'Chào buổi tối'}</h1>
+       <p>${WD_FULL[now.getDay()]}, ${fmtDate(tk)} · ${open.length} việc cần làm${late.length ? ', ' + late.length + ' quá hạn' : ''}</p>`;
+
+    const nudge = document.getElementById('todayNudge');
+    let lb = 0; try{ lb = Number(localStorage.getItem('nodemap_last_backup')) || 0; }catch(e){}
+    const days = lb ? Math.floor((Date.now()-lb)/86400000) : null;
+    if(days === null || days >= 7){
+      nudge.style.display = 'flex';
+      nudge.innerHTML = `<span>${days === null ? 'Bạn chưa sao lưu dữ liệu lần nào.' : 'Đã ' + days + ' ngày chưa sao lưu dữ liệu.'}</span><button class="btn primary" id="nudgeBtn">SAO LƯU NGAY</button>`;
+      document.getElementById('nudgeBtn').addEventListener('click', () => { exportFull(); setTimeout(renderToday, 400); });
+    } else nudge.style.display = 'none';
+
+    const tile = (v,l,p,c,go,sub) => `<div class="dy-tile" data-go="${go}" data-sub="${sub||''}" style="--tc:${c}"><div class="dy-v">${v}</div><div class="dy-l">${l}</div><div class="dy-bar"><i style="width:${p}%"></i></div></div>`;
+    document.getElementById('todayTiles').innerHTML =
+      tile(tDone + '/' + dueToday.length, 'TASK HÔM NAY', pct(tDone,dueToday.length), 'var(--c1)', 'todo', 'tasks') +
+      tile(hDone + '/' + habits.length, 'THÓI QUEN', pct(hDone,habits.length), 'var(--accent)', 'todo', 'habits') +
+      tile(st.current, checked ? 'CHUỖI CHECK · ĐÃ CHECK' : 'CHUỖI CHECK · CHƯA CHECK', checked ? 100 : 0, 'var(--c2)', 'checkin') +
+      tile(formatVND(spent) + ' đ', 'CHI HÔM NAY', 0, 'var(--c3)', 'finance');
+
+    const linked = tasks.filter(t => !t.done && t.cardId).map(t => ({ t, f: findKanbanCard(t.projectId, t.cardId) })).filter(x => x.f).slice(0,6);
+    const none = m => `<div class="dy-none">${m}</div>`;
+    document.getElementById('todayCols').innerHTML = `
+      <div class="dy-panel"><h3>VIỆC CẦN LÀM</h3>${open.slice(0,8).map(t => `
+        <div class="dy-row" data-task="${t.id}"><div class="dy-dot" data-tick="${t.id}"></div><div class="dy-x">${esc(t.text)}</div>
+        <span class="dy-s ${t.due < tk ? 'late' : ''}">${t.due < tk ? fmtDate(t.due) : 'HÔM NAY'}</span></div>`).join('') || none('Không còn việc nào đến hạn.')}</div>
+      <div class="dy-panel"><h3>THÓI QUEN</h3>${habits.map(h => `
+        <div class="dy-row" data-habit="${h.id}"><div class="dy-dot ${h.logs[tk] ? 'on' : ''}">${h.logs[tk] ? '✓' : ''}</div><div class="dy-x">${esc(h.name)}</div>
+        <span class="dy-s">${habitStats(h).current} ngày</span></div>`).join('') || none('Chưa có thói quen.')}</div>
+      <div class="dy-panel"><h3>TRELLO ĐANG LÀM</h3>${linked.map(x => `
+        <div class="dy-row" data-card="${x.f.proj.id}|${x.f.card.id}"><div class="dy-x">${esc(x.f.card.text)}</div><span class="dy-s">${esc(x.f.proj.title)}</span></div>`).join('') || none('Chưa có thẻ nào gửi sang TODO.')}</div>`;
+
+    document.querySelectorAll('#todayTiles .dy-tile').forEach(el => el.addEventListener('click', () => {
+      if(el.dataset.sub) todoSub = el.dataset.sub;
+      switchTab(el.dataset.go);
+    }));
+    document.querySelectorAll('#todayCols [data-task]').forEach(el => {
+      el.addEventListener('click', () => openTaskModal(el.dataset.task));
+      el.querySelector('.dy-dot').addEventListener('click', e => {
+        e.stopPropagation();
+        const t = tasks.find(x => x.id === el.dataset.task);
+        if(t){ setTaskDone(t, true); save(); renderToday(); }
+      });
+    });
+    document.querySelectorAll('#todayCols [data-habit]').forEach(el => el.addEventListener('click', () => {
+      const h = habits.find(x => x.id === el.dataset.habit);
+      if(!h) return;
+      if(h.logs[tk]) delete h.logs[tk]; else h.logs[tk] = true;
+      save(); renderToday();
+    }));
+    document.querySelectorAll('#todayCols [data-card]').forEach(el => el.addEventListener('click', () => {
+      const [pid, cid] = el.dataset.card.split('|');
+      state.kanban.currentProjectId = pid;
+      switchTab('kanban');
+      openCardModal(pid, cid);
+    }));
+  }
 
   // ================= HABITS (daily streaks) =================
   const WEEKDAYS = ['CN','T2','T3','T4','T5','T6','T7'];
@@ -2777,75 +3021,305 @@
   document.getElementById('habitInput').addEventListener('keydown', e => { if(e.key === 'Enter') addHabit(); });
 
   // ================= TODO LIST =================
+  // ---- task helpers ----
+  const WD_FULL = ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+  const todoCollapsed = new Set();
+
+  function getTodoPrefs(){
+    if(!state.todo.prefs) state.todo.prefs = {};
+    const p = state.todo.prefs;
+    if(!p.view) p.view = 'list';
+    if(!p.sort) p.sort = 'due';
+    if(!p.dir) p.dir = 'asc';
+    if(!p.group) p.group = 'due';
+    return p;
+  }
+  function setTaskDone(task, val){
+    task.done = !!val;
+    task.doneAt = task.done ? todayKey() : '';
+  }
+  function fmtDate(key){
+    if(!key) return '';
+    const [y,m,d] = key.split('-');
+    return `${d}/${m}/${y}`;
+  }
+  function dayDiff(key){
+    const a = new Date(key + 'T00:00:00'), b = new Date(todayKey() + 'T00:00:00');
+    return Math.round((a - b) / 86400000);
+  }
+  function cmpDate(a, b, dir){
+    if(!a && !b) return 0;
+    if(!a) return 1;      // empty dates always last
+    if(!b) return -1;
+    return (a < b ? -1 : a > b ? 1 : 0) * (dir === 'desc' ? -1 : 1);
+  }
+  function sortTasks(arr, key, dir){
+    const pr = t => Number(t.priority) || 2;
+    return arr.slice().sort((a, b) => {
+      let r = 0;
+      if(key === 'due') r = cmpDate(a.due, b.due, dir);
+      else if(key === 'created') r = cmpDate(a.createdAt, b.createdAt, dir);
+      else if(key === 'done') r = cmpDate(a.doneAt, b.doneAt, dir);
+      else if(key === 'priority') r = (pr(a) - pr(b)) * (dir === 'desc' ? -1 : 1);
+      return r || (pr(a) - pr(b));
+    });
+  }
+
+  function buildTaskItem(task){
+    const li = document.createElement('li');
+    li.className = 'titem' + (task.done ? ' done' : '');
+    li.style.setProperty('--pr-color', COLORS[(Number(task.priority)||2)-1] || COLORS[1]);
+    const prText = task.priority==='1' ? 'High' : task.priority==='3' ? 'Low' : 'Medium';
+
+    const srcCard = task.cardId ? findKanbanCard(task.projectId, task.cardId) : null;
+    const subs = Array.isArray(task.subs) ? task.subs : [];
+    const subDone = subs.filter(x => x.done).length;
+    let preview = (task.content || '').trim() || (srcCard && srcCard.card.desc ? srcCard.card.desc.trim() : '');
+    preview = preview.replace(/\s+/g, ' ');
+    if(preview.length > 160) preview = preview.slice(0,160) + '…';
+
+    li.innerHTML = `
+      <div class="tcheck">${task.done?'✓':''}</div>
+      <div class="tbody">
+        <div class="ttext">${esc(task.text)}</div>
+        <div class="tmeta">
+          <span class="tpr-tag">${prText}</span>
+          ${task.due ? `<span class="tdue">${esc(task.due)}</span>` : ''}
+          ${subs.length ? `<span class="tbadge ${subDone===subs.length?'full':''}">☑ ${subDone}/${subs.length}</span>` : ''}
+          ${(task.note||'').trim() ? '<span class="tbadge">≡ NOTE</span>' : ''}
+          ${task.done && task.doneAt ? `<span class="tbadge donedate">✓ ${fmtDate(task.doneAt)}</span>` : ''}
+          ${srcCard ? `<span class="tlink" title="Trello">TRELLO · ${esc(srcCard.proj.title)} › ${esc(srcCard.card.text)}</span>` : ''}
+        </div>
+        ${preview ? `<div class="tpreview">${esc(preview)}</div>` : ''}
+      </div>
+      <button class="tdel">Delete</button>`;
+
+    li.querySelector('.tcheck').addEventListener('click', (e)=>{
+      e.stopPropagation();
+      setTaskDone(task, !task.done); save(); renderTodo();
+    });
+    li.querySelector('.tdel').addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const rich = (task.content||'').trim() || (task.note||'').trim() || subs.length;
+      if(rich && !confirm('Xoá task này cùng nội dung, chú thích và checklist?')) return;
+      state.todo.tasks = state.todo.tasks.filter(x=>x.id!==task.id);
+      save(); renderTodo();
+    });
+    const tl = li.querySelector('.tlink');
+    if(tl) tl.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      state.kanban.currentProjectId = srcCard.proj.id;
+      switchTab('kanban');
+      openCardModal(srcCard.proj.id, srcCard.card.id);
+    });
+    if(task.due && !task.done && new Date(task.due) < new Date().setHours(0,0,0,0)){
+      li.querySelector('.tdue').classList.add('overdue');
+    }
+    li.addEventListener('click', ()=> openTaskModal(task.id));
+    return li;
+  }
+
+  function renderTodoStats(){
+    const all = state.todo.tasks, tk = todayKey();
+    const done = all.filter(t=>t.done).length;
+    const overdue = all.filter(t=>!t.done && t.due && t.due < tk).length;
+    const today = all.filter(t=>!t.done && t.due === tk).length;
+    document.getElementById('todoStats').innerHTML = `
+      <span class="tstat">TOTAL<b>${all.length}</b></span>
+      <span class="tstat">ACTIVE<b>${all.length-done}</b></span>
+      <span class="tstat">DONE<b>${done}</b></span>
+      <span class="tstat today">TODAY<b>${today}</b></span>
+      <span class="tstat warn">OVERDUE<b>${overdue}</b></span>`;
+  }
+
   function renderTodo(){
     todoList.innerHTML = '';
+    const pf = getTodoPrefs();
     let list = state.todo.tasks;
-    
     if(todoFilter==='active') list = list.filter(t=>!t.done);
     if(todoFilter==='done') list = list.filter(t=>t.done);
 
-    // Calculate metrics
     const total = state.todo.tasks.length;
     const doneCount = state.todo.tasks.filter(t=>t.done).length;
     const pct = total>0 ? Math.round((doneCount/total)*100) : 0;
     document.getElementById('todoProgressFill').style.width = pct+'%';
     document.getElementById('todoProgressLabel').textContent = `${doneCount}/${total} completed (${pct}%)`;
+    renderTodoStats();
+
+    // toolbar state
+    document.querySelectorAll('#todoToolbar [data-view]').forEach(b=>b.classList.toggle('active', b.dataset.view===pf.view));
+    const isDay = pf.view === 'day';
+    document.getElementById('todoSort').style.display = isDay ? 'none' : '';
+    document.getElementById('todoSortLbl').style.display = isDay ? 'none' : '';
+    document.getElementById('todoGroup').style.display = isDay ? '' : 'none';
+    document.getElementById('todoGroupLbl').style.display = isDay ? '' : 'none';
+    document.getElementById('todoSort').value = pf.sort;
+    document.getElementById('todoGroup').value = pf.group;
+    document.getElementById('todoDir').textContent = pf.dir === 'asc' ? '▲' : '▼';
 
     todoEmpty.style.display = list.length === 0 ? 'block' : 'none';
 
-    list.forEach(task=>{
-      const li = document.createElement('li');
-      li.className = 'titem' + (task.done?' done':'');
-      const pcol = COLORS[(Number(task.priority)||2)-1] || COLORS[1];
-      li.style.setProperty('--pr-color', pcol);
+    if(!isDay){
+      sortTasks(list, pf.sort, pf.dir).forEach(t => todoList.appendChild(buildTaskItem(t)));
+      return;
+    }
 
-      const prText = task.priority==='1' ? 'High' : task.priority==='3' ? 'Low' : 'Medium';
+    // ---- grouped by day ----
+    const field = pf.group === 'done' ? 'doneAt' : pf.group === 'created' ? 'createdAt' : 'due';
+    const groups = {};
+    list.forEach(t => { const k = t[field] || ''; (groups[k] = groups[k] || []).push(t); });
+    const keys = Object.keys(groups).sort((a, b) => cmpDate(a, b, pf.dir));
+    const noneLabel = pf.group === 'due' ? 'NO DUE DATE' : pf.group === 'done' ? 'NOT DONE / NO DATE' : 'UNKNOWN DATE';
+    const tk = todayKey();
 
-      const srcCard = task.cardId ? findKanbanCard(task.projectId, task.cardId) : null;
-      const srcDesc = srcCard && srcCard.card.desc ? srcCard.card.desc.trim() : '';
+    keys.forEach(k => {
+      const items = groups[k].slice().sort((a, b) => (a.done - b.done) || ((Number(a.priority)||2) - (Number(b.priority)||2)));
+      const doneN = items.filter(t=>t.done).length;
+      const ck = pf.group + ':' + k;
+      const collapsed = todoCollapsed.has(ck);
 
-      li.innerHTML = `
-        <div class="tcheck">${task.done?'✓':''}</div>
-        <div class="tbody">
-          <div class="ttext" contenteditable="true">${esc(task.text)}</div>
-          <div class="tmeta">
-            <span class="tpr-tag">${prText}</span>
-            ${task.due ? `<span class="tdue">${esc(task.due)}</span>` : ''}
-            ${srcCard ? `<span class="tlink" title="Mở thẻ trong TRELLO">TRELLO · ${esc(srcCard.proj.title)} › ${esc(srcCard.card.text)}</span>` : ''}
-          </div>
-          ${srcDesc ? `<div class="tdesc">${esc(srcDesc.length>140 ? srcDesc.slice(0,140)+'…' : srcDesc)}</div>` : ''}
-        </div>
-        <button class="tdel">Delete</button>
-      `;
-
-      li.querySelector('.tcheck').addEventListener('click', ()=>{
-        task.done = !task.done; save(); renderTodo();
-      });
-      li.querySelector('.tdel').addEventListener('click', ()=>{
-        state.todo.tasks = state.todo.tasks.filter(x=>x.id!==task.id);
-        save(); renderTodo();
-      });
-
-      const tl = li.querySelector('.tlink');
-      if(tl) tl.addEventListener('click', ()=>{
-        state.kanban.currentProjectId = srcCard.proj.id;
-        switchTab('kanban');
-        openCardModal(srcCard.proj.id, srcCard.card.id);
-      });
-
-      const tt = li.querySelector('.ttext');
-      tt.addEventListener('blur', ()=>{ task.text = tt.textContent.trim() || 'Empty Task'; save(); });
-      tt.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); tt.blur(); } });
-
-      if(task.due && !task.done){
-        if(new Date(task.due) < new Date().setHours(0,0,0,0)){
-          li.querySelector('.tdue').classList.add('overdue');
-        }
+      let tag = '', late = false;
+      if(k){
+        const df = dayDiff(k);
+        if(df === 0) tag = 'TODAY'; else if(df === 1) tag = 'TOMORROW'; else if(df === -1) tag = 'YESTERDAY';
+        if(pf.group === 'due' && k < tk && doneN < items.length){ tag = 'OVERDUE'; late = true; }
       }
-
-      todoList.appendChild(li);
+      const head = document.createElement('li');
+      head.className = 'tgroup-head';
+      head.innerHTML = `
+        <span class="gcaret">${collapsed ? '▸' : '▾'}</span>
+        <span class="gdate">${k ? WD_FULL[new Date(k+'T00:00:00').getDay()] + ' · ' + fmtDate(k) : noneLabel}</span>
+        ${tag ? `<span class="gtag ${late?'late':''}">${tag}</span>` : ''}
+        <span class="gcount">${doneN}/${items.length} done</span>`;
+      head.addEventListener('click', () => {
+        if(todoCollapsed.has(ck)) todoCollapsed.delete(ck); else todoCollapsed.add(ck);
+        renderTodo();
+      });
+      todoList.appendChild(head);
+      if(!collapsed) items.forEach(t => todoList.appendChild(buildTaskItem(t)));
     });
   }
+
+  // toolbar events
+  document.querySelectorAll('#todoToolbar [data-view]').forEach(b=>{
+    b.addEventListener('click', ()=>{ getTodoPrefs().view = b.dataset.view; save(true); renderTodo(); });
+  });
+  document.getElementById('todoSort').addEventListener('change', e=>{
+    const pf = getTodoPrefs(); pf.sort = e.target.value;
+    pf.dir = (pf.sort === 'created' || pf.sort === 'done') ? 'desc' : 'asc';
+    save(true); renderTodo();
+  });
+  document.getElementById('todoGroup').addEventListener('change', e=>{
+    const pf = getTodoPrefs(); pf.group = e.target.value;
+    pf.dir = (pf.group === 'due') ? 'asc' : 'desc';
+    save(true); renderTodo();
+  });
+  document.getElementById('todoDir').addEventListener('click', ()=>{
+    const pf = getTodoPrefs(); pf.dir = pf.dir === 'asc' ? 'desc' : 'asc';
+    save(true); renderTodo();
+  });
+
+  // ================= TASK DETAIL MODAL =================
+  const taskModal = document.getElementById('taskModal');
+  let tmTaskId = null;
+  const tmEl = id => document.getElementById(id);
+
+  function curTask(){ return tmTaskId ? state.todo.tasks.find(t=>t.id===tmTaskId) : null; }
+
+  function openTaskModal(id){
+    const t = state.todo.tasks.find(x=>x.id===id);
+    if(!t) return;
+    if(!Array.isArray(t.subs)) t.subs = [];
+    tmTaskId = id;
+    tmEl('tmTitle').value = t.text || '';
+    tmEl('tmPr').value = t.priority || '2';
+    tmEl('tmDue').value = t.due || '';
+    tmEl('tmContent').value = t.content || '';
+    tmEl('tmNote').value = t.note || '';
+    tmEl('tmSubInput').value = '';
+    renderTaskModalState();
+    taskModal.style.display = 'flex';
+  }
+
+  function closeTaskModal(){
+    if(!tmTaskId) return;
+    taskModal.style.display = 'none';
+    tmTaskId = null;
+    if(activeTab === 'todo' && todoSub === 'tasks') renderTodo();
+    if(activeTab === 'kanban') renderKanban();
+  }
+
+  function renderTaskModalState(){
+    const t = curTask(); if(!t) return;
+    tmEl('tmCrumb').textContent =
+      (t.createdAt ? 'Created ' + fmtDate(t.createdAt) : 'Task') + (t.done && t.doneAt ? '  ·  Done ' + fmtDate(t.doneAt) : '');
+    document.getElementById('tmBox').style.setProperty('--cm-color', COLORS[(Number(t.priority)||2)-1] || COLORS[1]);
+
+    const tg = tmEl('tmToggle');
+    tg.textContent = t.done ? 'DONE ✓ (REOPEN)' : '✓ MARK DONE';
+    tg.className = 'btn ' + (t.done ? '' : 'ok');
+
+    const wrap = tmEl('tmTrelloWrap');
+    wrap.innerHTML = '';
+    const src = t.cardId ? findKanbanCard(t.projectId, t.cardId) : null;
+    if(src){
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = 'TRELLO ›';
+      b.title = src.proj.title + ' › ' + src.card.text;
+      b.addEventListener('click', () => {
+        closeTaskModal();
+        state.kanban.currentProjectId = src.proj.id;
+        switchTab('kanban');
+        openCardModal(src.proj.id, src.card.id);
+      });
+      wrap.appendChild(b);
+    }
+
+    // checklist
+    const box = tmEl('tmSubs');
+    box.innerHTML = '';
+    const subs = t.subs;
+    tmEl('tmSubLbl').textContent = 'CHECKLIST' + (subs.length ? `  ${subs.filter(x=>x.done).length}/${subs.length}` : '');
+    subs.forEach(sb => {
+      const row = document.createElement('div');
+      row.className = 'tsub' + (sb.done ? ' done' : '');
+      row.innerHTML = `<div class="tcheck" style="--pr-color:var(--accent)">${sb.done?'✓':''}</div><input type="text" value="${esc(sb.text)}"><button title="Xoá">×</button>`;
+      row.querySelector('.tcheck').addEventListener('click', () => { sb.done = !sb.done; save(true); renderTaskModalState(); });
+      const inp = row.querySelector('input');
+      inp.addEventListener('input', () => { sb.text = inp.value; save(true); });
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') inp.blur(); });
+      row.querySelector('button').addEventListener('click', () => {
+        t.subs = t.subs.filter(x => x.id !== sb.id); save(true); renderTaskModalState();
+      });
+      box.appendChild(row);
+    });
+  }
+
+  tmEl('tmTitle').addEventListener('input', () => { const t = curTask(); if(t){ t.text = tmEl('tmTitle').value.trim() || 'Empty Task'; save(true); } });
+  tmEl('tmPr').addEventListener('change', () => { const t = curTask(); if(t){ t.priority = tmEl('tmPr').value; save(true); renderTaskModalState(); } });
+  tmEl('tmDue').addEventListener('change', () => { const t = curTask(); if(t){ t.due = tmEl('tmDue').value; save(true); } });
+  tmEl('tmContent').addEventListener('input', () => { const t = curTask(); if(t){ t.content = tmEl('tmContent').value; save(true); } });
+  tmEl('tmNote').addEventListener('input', () => { const t = curTask(); if(t){ t.note = tmEl('tmNote').value; save(true); } });
+  tmEl('tmToggle').addEventListener('click', () => { const t = curTask(); if(t){ setTaskDone(t, !t.done); save(); renderTaskModalState(); } });
+  tmEl('tmSubInput').addEventListener('keydown', e => {
+    if(e.key !== 'Enter') return;
+    const t = curTask(); const v = tmEl('tmSubInput').value.trim();
+    if(!t || !v) return;
+    t.subs.push({ id: uid('s'), text: v, done: false });
+    tmEl('tmSubInput').value = '';
+    save(true); renderTaskModalState();
+  });
+  tmEl('tmDelete').addEventListener('click', () => {
+    const t = curTask(); if(!t) return;
+    if(!confirm('Xoá task này cùng nội dung, chú thích và checklist?')) return;
+    state.todo.tasks = state.todo.tasks.filter(x => x.id !== t.id);
+    save(); closeTaskModal();
+  });
+  tmEl('tmClose').addEventListener('click', closeTaskModal);
+  tmEl('tmDone').addEventListener('click', closeTaskModal);
+  taskModal.addEventListener('mousedown', e => { if(e.target === taskModal) closeTaskModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && tmTaskId) closeTaskModal(); });
 
   // Todo events
   document.getElementById('todoAddBtn').addEventListener('click', addNewTask);
@@ -2858,7 +3332,7 @@
     const pr = document.getElementById('todoPriority').value;
     const due = document.getElementById('todoDue').value;
 
-    state.todo.tasks.push({ id: uid('t'), text: txt, priority: pr, due: due, done: false });
+    state.todo.tasks.push({ id: uid('t'), text: txt, priority: pr, due: due, done: false, doneAt: '', createdAt: todayKey(), content: '', note: '', subs: [] });
     input.value = '';
     save(); renderTodo();
   }
@@ -3183,7 +3657,7 @@
             <button class="fdel" title="XOA">XOA</button>
           </div>
           <div class="fitem-note">
-            ${isSaving ? '<span class="fitem-tag">TIET KIEM</span>' : ''}
+            ${isSaving ? '<span class="fitem-tag">TIẾT KIỆM</span>' : ''}
             ${tx.note ? `<span class="fitem-note-text">${tx.note}</span>` : ''}
             <span class="fitem-date">${tx.date}</span>
           </div>
@@ -3266,7 +3740,7 @@
   document.getElementById('financeSavingsSub').addEventListener('click', ()=>addSavingsTransaction('saving_out'));
   document.getElementById('financeSavingsAmount').addEventListener('keydown', (e)=>{ if(e.key==='Enter') addSavingsTransaction('saving_in'); });
 
-  const TAB_LABELS = { mindmap:'MAP', kanban:'TRELLO', todo:'TODO', checkin:'CHECK', finance:'THU CHI' };
+  const TAB_LABELS = { mindmap:'MAP', kanban:'TRELLO', todo:'TODO', checkin:'CHECK', finance:'MONEY' };
 
   function slug(s){
     return (s||'file').toString().trim().toLowerCase()
@@ -3296,6 +3770,7 @@
   }
 
   function exportFull(){
+    try{ localStorage.setItem('nodemap_last_backup', String(Date.now())); }catch(e){}
     downloadJSON(makeExportWrapper('full', {}, state), 'nodemap_full_backup.json');
   }
 
@@ -3596,6 +4071,7 @@
   render();
   renderMapTabs();
 
+  switchTab('today');
 })();
 </script>
 </body>
