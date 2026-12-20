@@ -896,6 +896,25 @@
   .dy-dot{ width:18px; height:18px; border:2px solid var(--line); border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; }
   .dy-dot.on{ background:var(--accent); border-color:var(--accent); color:#04222a; }
   .dy-none{ color:var(--muted); font-size:13px; padding:8px; }
+
+  /* ===== Wallets / loans ===== */
+  .fx-split{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; position:relative; z-index:1; }
+  .fx-split span{ flex:1; min-width:130px; background:rgba(255,255,255,.06); border-radius:10px; padding:8px 12px; font-size:10.5px; letter-spacing:.6px; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+  .fx-split b{ display:block; font-size:16px; color:var(--text); margin-top:3px; letter-spacing:0; }
+  .fx-assets{ margin-top:10px; font-size:11px; color:var(--muted); position:relative; z-index:1; }
+  .fx-assets b{ color:var(--text); }
+  #financeExtra{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-bottom:20px; }
+  .fx-card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .fx-val{ font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:700; color:var(--c2); margin:6px 0 12px; }
+  .fx-row{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .fx-row input, .fx-row select, #financeWallet, #financeSavingsWallet{ background:var(--surface-2); border:1px solid var(--line); color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 10px; outline:none; min-width:0; }
+  .fx-row input{ flex:1; min-width:90px; }
+  .fx-debtors{ margin-top:6px; display:flex; flex-direction:column; gap:4px; }
+  .fx-debtor{ display:flex; justify-content:space-between; gap:10px; padding:7px 10px; border-radius:8px; background:var(--surface-2); font-size:13px; cursor:pointer; }
+  .fx-debtor:hover{ outline:1px solid var(--c2); }
+  .fx-debtor b{ font-family:'JetBrains Mono',monospace; color:var(--c2); }
+  .fitem-amt.loan_in, .fitem-amt.saving_out{ color:#00e0c7; }
+  .fitem-amt.loan_out, .fitem-amt.saving_in, .fitem-amt.transfer{ color:var(--c2); }
 </style>
 </head>
 <body>
@@ -1094,14 +1113,45 @@
       <div class="ftotal-card" id="financeTotalCard">
         <div class="fsum-cap">TONG DU</div>
         <div class="ftotal-val" id="financeAllBalance">0</div>
+        <div class="fx-split">
+          <span>TIỀN MẶT<b id="fxCash">0 đ</b></span>
+          <span>TÀI KHOẢN<b id="fxBank">0 đ</b></span>
+        </div>
+        <div class="fx-assets">Tổng tài sản (gồm tiết kiệm + cho vay): <b id="fxAssets">0 đ</b></div>
       </div>
       <div class="fsave-card">
         <div class="fsum-cap">TIẾT KIỆM</div>
         <div class="fsave-val" id="financeSavings">0 đ</div>
         <div class="fsave-row">
           <input type="number" id="financeSavingsAmount" min="0" step="1000">
+          <select id="financeSavingsWallet"><option value="cash">TIỀN MẶT</option><option value="bank">TÀI KHOẢN</option></select>
           <button class="btn" id="financeSavingsAdd">+</button>
           <button class="btn" id="financeSavingsSub">−</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="financeExtra">
+      <div class="fx-card">
+        <div class="fsum-cap">CHO VAY</div>
+        <div class="fx-val" id="fxLoanTotal">0 đ</div>
+        <div class="fx-row">
+          <input type="text" id="loanPerson" placeholder="Tên người vay">
+          <input type="number" id="loanAmount" min="0" step="1000" placeholder="Số tiền">
+        </div>
+        <div class="fx-row">
+          <select id="loanWallet"><option value="cash">TIỀN MẶT</option><option value="bank">TÀI KHOẢN</option></select>
+          <button class="btn" id="loanOutBtn">+ CHO VAY</button>
+          <button class="btn" id="loanInBtn">− THU NỢ</button>
+        </div>
+        <div class="fx-debtors" id="fxDebtors"></div>
+      </div>
+      <div class="fx-card">
+        <div class="fsum-cap">CHUYỂN TIỀN</div>
+        <div class="fx-row" style="margin-top:12px">
+          <select id="xferDir"><option value="cash>bank">TIỀN MẶT → TÀI KHOẢN</option><option value="bank>cash">TÀI KHOẢN → TIỀN MẶT</option></select>
+          <input type="number" id="xferAmount" min="0" step="1000" placeholder="Số tiền">
+          <button class="btn" id="xferBtn">CHUYỂN</button>
         </div>
       </div>
     </div>
@@ -1114,6 +1164,7 @@
         </div>
         <input type="number" id="financeAmount" placeholder="" min="0" step="1000">
         <input type="date" id="financeDate" title="NGAY">
+        <select id="financeWallet"><option value="cash">TIỀN MẶT</option><option value="bank">TÀI KHOẢN</option></select>
       </div>
       <div id="financeAddRow2">
         <input type="text" id="financeNote" placeholder="">
@@ -1127,6 +1178,8 @@
         <option value="income">THU NHẬP</option>
         <option value="expense">CHI TIÊU</option>
         <option value="saving">TIẾT KIỆM</option>
+        <option value="loan">CHO VAY</option>
+        <option value="transfer">CHUYỂN TIỀN</option>
       </select>
       <div id="financeSpacer"></div>
     </div>
@@ -3608,7 +3661,7 @@
   }
 
   // +1 = tang tong du, -1 = giam tong du
-  function txSign(t){ return (t.type==='income' || t.type==='saving_out') ? 1 : -1; }
+  function txSign(t){ if(t.type==='transfer') return 0; return (t.type==='income' || t.type==='saving_out' || t.type==='loan_in') ? 1 : -1; }
   function getSavingsTotal(){
     return state.finance.transactions.reduce((s,t)=>{
       if(t.type==='saving_in') return s + Number(t.amount||0);
@@ -3616,6 +3669,70 @@
       return s;
     }, 0);
   }
+
+  const $f = id => document.getElementById(id);
+  function walletBalances(){
+    const b = { cash:0, bank:0 };
+    state.finance.transactions.forEach(t => {
+      const a = Number(t.amount||0);
+      if(t.type === 'transfer'){ b[t.from||'cash'] -= a; b[t.to||'bank'] += a; }
+      else b[t.wallet||'cash'] += txSign(t) * a;
+    });
+    return b;
+  }
+  function loanMap(){
+    const m = {};
+    state.finance.transactions.forEach(t => {
+      if(t.type !== 'loan_out' && t.type !== 'loan_in') return;
+      const p = t.person || 'Khác';
+      m[p] = (m[p]||0) + (t.type === 'loan_out' ? 1 : -1) * Number(t.amount||0);
+    });
+    return m;
+  }
+  function fColor(t){ return t.type==='income' ? '#00e0c7' : t.type==='expense' ? '#ff5c7a' : t.type.startsWith('loan') ? 'var(--c2)' : 'var(--c1)'; }
+  function txTag(t){
+    const w = n => n==='bank' ? 'TÀI KHOẢN' : 'TIỀN MẶT';
+    if(t.type === 'transfer') return `<span class="fitem-tag">${w(t.from)} → ${w(t.to)}</span>`;
+    let a = '';
+    if(t.type==='saving_in' || t.type==='saving_out') a = 'TIẾT KIỆM';
+    else if(t.type==='loan_out') a = 'CHO VAY · ' + esc(t.person||'Khác');
+    else if(t.type==='loan_in') a = 'THU NỢ · ' + esc(t.person||'Khác');
+    return (a ? `<span class="fitem-tag">${a}</span>` : '') + `<span class="fitem-tag">${w(t.wallet)}</span>`;
+  }
+  function renderFinanceExtra(){
+    const w = walletBalances();
+    const owed = Object.entries(loanMap()).filter(([,v]) => v > 0).sort((a,b) => b[1]-a[1]);
+    const loanTotal = owed.reduce((s,[,v]) => s+v, 0);
+    animateMoney($f('fxCash'), w.cash);
+    animateMoney($f('fxBank'), w.bank);
+    animateMoney($f('fxLoanTotal'), loanTotal);
+    $f('fxAssets').textContent = formatVND(w.cash + w.bank + Math.max(0, getSavingsTotal()) + loanTotal) + ' đ';
+    const box = $f('fxDebtors');
+    box.innerHTML = owed.map(([n,v]) => `<div class="fx-debtor" data-n="${esc(n)}" data-v="${v}" title="Bấm để thu nợ"><span>${esc(n)}</span><b>${formatVND(v)} đ</b></div>`).join('');
+    box.querySelectorAll('.fx-debtor').forEach(el => el.addEventListener('click', () => {
+      $f('loanPerson').value = el.dataset.n; $f('loanAmount').value = el.dataset.v; $f('loanAmount').focus();
+    }));
+  }
+  function addLoanTx(type){
+    const aEl = $f('loanAmount'), amount = Number(aEl.value);
+    if(!(amount > 0)){ aEl.focus(); return; }
+    const person = $f('loanPerson').value.trim() || 'Khác';
+    if(type === 'loan_in' && amount > (loanMap()[person] || 0)){ aEl.focus(); return; }
+    state.finance.transactions.push({ id: uid('f'), type, amount, date: todayKey(), note: '', person, wallet: $f('loanWallet').value, createdAt: Date.now() });
+    aEl.value = ''; $f('loanPerson').value = '';
+    save(); renderFinance();
+  }
+  function addTransfer(){
+    const aEl = $f('xferAmount'), amount = Number(aEl.value);
+    const [from, to] = $f('xferDir').value.split('>');
+    if(!(amount > 0) || amount > walletBalances()[from]){ aEl.focus(); return; }
+    state.finance.transactions.push({ id: uid('f'), type: 'transfer', from, to, amount, date: todayKey(), note: '', createdAt: Date.now() });
+    aEl.value = '';
+    save(); renderFinance();
+  }
+  $f('loanOutBtn').addEventListener('click', () => addLoanTx('loan_out'));
+  $f('loanInBtn').addEventListener('click', () => addLoanTx('loan_in'));
+  $f('xferBtn').addEventListener('click', addTransfer);
 
   function renderFinance(){
     document.getElementById('financeMonthLabel').textContent = financeMonthLabelText(financeMonthCursor);
@@ -3635,9 +3752,11 @@
     document.getElementById('financeTotalCard').classList.toggle('neg', allBal < 0);
     animateMoney(balEl, allBal);
     animateMoney(document.getElementById('financeSavings'), Math.max(0, getSavingsTotal()));
+    renderFinanceExtra();
 
     let list = monthTx;
     if(financeTypeFilter === 'saving') list = list.filter(t=>t.type==='saving_in' || t.type==='saving_out');
+    else if(financeTypeFilter === 'loan') list = list.filter(t=>t.type==='loan_out' || t.type==='loan_in');
     else if(financeTypeFilter !== 'all') list = list.filter(t=>t.type===financeTypeFilter);
     list = list.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||'') || (b.createdAt||0)-(a.createdAt||0));
 
@@ -3648,8 +3767,8 @@
       const li = document.createElement('li');
       li.className = 'fitem';
       const isSaving = tx.type==='saving_in' || tx.type==='saving_out';
-      li.style.setProperty('--f-color', isSaving ? 'var(--c1)' : (tx.type==='income' ? '#00e0c7' : '#ff5c7a'));
-      const sign = txSign(tx) > 0 ? '+' : '−';
+      li.style.setProperty('--f-color', fColor(tx));
+      const sign = tx.type==='transfer' ? '⇄ ' : (txSign(tx) > 0 ? '+' : '−');
       li.innerHTML = `
         <div class="fitem-body">
           <div class="fitem-top">
@@ -3657,7 +3776,7 @@
             <button class="fdel" title="XOA">XOA</button>
           </div>
           <div class="fitem-note">
-            ${isSaving ? '<span class="fitem-tag">TIẾT KIỆM</span>' : ''}
+            ${txTag(tx)}
             ${tx.note ? `<span class="fitem-note-text">${tx.note}</span>` : ''}
             <span class="fitem-date">${tx.date}</span>
           </div>
@@ -3682,6 +3801,7 @@
     state.finance.transactions.push({
       id: uid('f'),
       type: financeAddType,
+      wallet: document.getElementById('financeWallet').value,
       amount: amount,
       date: date,
       note: note,
@@ -3731,7 +3851,7 @@
     if(!amount || amount<=0){ input.focus(); return; }
     if(type==='saving_out' && amount > getSavingsTotal()){ input.focus(); return; }
     state.finance.transactions.push({
-      id: uid('f'), type: type, amount: amount, date: todayKey(), note: '', createdAt: Date.now()
+      id: uid('f'), type: type, amount: amount, wallet: document.getElementById('financeSavingsWallet').value, date: todayKey(), note: '', createdAt: Date.now()
     });
     input.value = '';
     save(); renderFinance();
